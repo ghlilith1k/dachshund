@@ -16,7 +16,7 @@
 
 # Description
 
-placeholder
+Dachshund is a terminal-first utility for managing files on your computer, think of it as a file explorer but with it's own terminal graphical interface.
 
 **bugs are expected, please report them in the "issues" tab**
 
@@ -41,10 +41,10 @@ placeholder
 
 # Dev Notes / Known Issues
 
-placeholder
+- implement terminal drawing api
 
 # Changelog
 
-## starting release: dachshund v0.0.1-alpha - packaged (23/11/2026)
+## starting release: dachshund v0.0.1-alpha - in development
 
-placeholder
+- implemented basic input handling

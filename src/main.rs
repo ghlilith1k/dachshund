@@ -20,10 +20,33 @@
 
 */
 
-// dependencies
+/* modules needed for dachshund */
 mod drawingapi;
 mod inputhandling;
 
+/* execution flux */
 fn main() {
-    println!("Hello, world!");
+    
+    /* starts terminal raw mode */
+    inputhandling::start_raw_mode();
+    
+    /* checks pressed key in a loop till exited/errored */
+    loop {
+        match inputhandling::get_input() {
+            
+            /* exits program is key Q is pressed */
+            'q' => {
+                break
+            }
+            
+            /* does nothing when non-registered key is pressed */
+            _ => {}
+        }
+    }
+    
+    /* cleanup */
+    println!("exiting...\r");
+    inputhandling::stop_raw_mode();
+    return
+
 }

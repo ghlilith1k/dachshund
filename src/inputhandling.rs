@@ -30,11 +30,7 @@ use crossterm::{
     }
 };
 
-/* 
- input checker
- checks pressed key
- if a certain key is pressed, return that key to function
-*/
+/* checks pressed key, if a certain key is pressed, return that key to function */
 pub fn get_input() -> char {
     if let Ok(Event::Key(current)) = read() {
         if current.code == KeyCode::Char('q') {
@@ -49,10 +45,7 @@ pub fn get_input() -> char {
     }
 }
 
-/* 
- terminal raw mode starter
- checks if terminal raw mode started successfully
-*/
+/* checks if terminal raw mode started successfully */
 pub fn start_raw_mode() {
     match terminal::enable_raw_mode() {
         Ok(_) => {}
