@@ -9,14 +9,15 @@
       </b>
     </td>
     <td>
-      <img src="assets/preview.png" width="2000">
+      <img src="assets/preview.png" width="1">
     </td>
   </tr>
 </table>
 
 # Description
 
-P
+placeholder
+
 **bugs are expected, please report them in the "issues" tab**
 
 # How to Install:
@@ -46,4 +47,4 @@ placeholder
 
 ## starting release: dachshund v0.0.1-alpha - packaged (23/11/2026)
 
-just a starting point for future release
+placeholder
