@@ -1,6 +1,6 @@
 /*
 
- drawapi.rs - v0.0.1-alpha
+ inputhandling.rs - v0.0.1-alpha
 
  Dachshund, a minimal CLI file manager written in Rust.
  Copyright (C) 2026 ghlilith1k
@@ -19,3 +19,4 @@
  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 */
+

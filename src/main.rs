@@ -21,6 +21,9 @@
 */
 
 // dependencies
+mod drawingapi;
+mod inputhandling;
+
 fn main() {
     println!("Hello, world!");
 }
