@@ -20,3 +20,54 @@
 
 */
 
+/* dependencies needed for input handling */
+use crossterm::{
+    terminal,
+    event::{
+        read,
+        Event,
+        KeyCode
+    }
+};
+
+/* 
+ input checker
+ checks pressed key
+ if a certain key is pressed, return that key to function
+*/
+pub fn get_input() -> char {
+    if let Ok(Event::Key(current)) = read() {
+        if current.code == KeyCode::Char('q') {
+            return 'q'
+        } else if current.code == KeyCode::Char('h') {
+            return 'h'
+        } else {
+            return '_'
+        }
+    } else {
+        return '_'
+    }
+}
+
+/* 
+ terminal raw mode starter
+ checks if terminal raw mode started successfully
+*/
+pub fn start_raw_mode() {
+    match terminal::enable_raw_mode() {
+        Ok(_) => {}
+        Err(error) => {
+            println!("couldn't start terminal raw mode: {}", error)
+        }
+    }
+}
+
+/* same as above, but this time for stopping terminal raw mode */
+pub fn stop_raw_mode() {
+    match terminal::disable_raw_mode() {
+        Ok(_) => {}
+        Err(error) => {
+            println!("couldn't stop terminal raw mode: {}", error)
+        }
+    }
+}
