@@ -24,7 +24,43 @@
 mod drawingapi;
 mod inputhandling;
 
-/* execution flux */
+/* embedded strings */
+const HELP_MESSAGE: &str = 
+    "
+    \rusage:\r
+    \r - quit        (q): terminates the program.\r
+    \r - help        (h): prints this message.\r
+    \r - down arrow:      select bottom entry.\r
+    \r - up arrow:        select top entry.\r
+    \r - enter:           interact with entry.\r
+    \r - escape:          go back.\r
+    \r - create:     (c): create file/directory.\r
+    \r - rename:     (r): rename file/directory.\r
+    \r - delete:     (d): delete file/directory.\r
+    \r"
+;
+const KEYBINDS_STRING: &str = 
+    "
+    q: quit, h: help, c: create, r: rename, d: delete
+    "
+;
+const CONFIG_DIRECTORY: &str = 
+    "
+    .dachshund/
+    "
+;
+const CONFIG_FILE: &str = 
+    "
+    dachshund.toml
+    "
+;
+const LOG_FILE: &str = 
+    "
+    logs.txt
+    "
+;
+
+/* main execution flux */
 fn main() {
     
     /* starts terminal raw mode */
@@ -36,6 +72,10 @@ fn main() {
             
             /* exits program is key Q is pressed */
             'q' => {
+                break
+            }
+            'h' => {
+                println!("{}", HELP_MESSAGE);
                 break
             }
             
