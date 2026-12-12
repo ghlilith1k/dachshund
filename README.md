@@ -22,7 +22,7 @@ Dachshund is a terminal-first utility for managing files on your computer, think
 
 # How to Install:
 
-    make
+    sudo make
 
 # Usage:
 
