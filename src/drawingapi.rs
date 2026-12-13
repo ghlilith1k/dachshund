@@ -28,7 +28,7 @@ use std::{
 };
 
 /* terminal drawing */
-pub fn terminal_draw(entry_type: &str, entries: Vec<String>, /* action: &str */) {
+pub fn terminal_draw(entry_type: &str, entries: Vec<String>, action: &str) {
 
     /* prints all directories */
     for entry in entries {

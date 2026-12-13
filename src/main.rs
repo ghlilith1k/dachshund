@@ -24,6 +24,7 @@
 mod drawingapi;
 mod inputhandling;
 mod entrydiscovery;
+mod screenclear;
 
 /* dependencies */
 use std::{
@@ -37,7 +38,8 @@ use crate::{
     inputhandling::start_raw_mode as start_raw_mode,
     inputhandling::stop_raw_mode as stop_raw_mode,
     drawingapi::terminal_draw as terminal_draw,
-    entrydiscovery::entries_scan as entries_scan
+    entrydiscovery::entries_scan as entries_scan,
+    screenclear::clear_screen as clear_screen
 
 };
 
@@ -94,8 +96,9 @@ const LOG_FILE: &str =
 /* main execution flux */
 fn main() {
     
-    /* starts terminal raw mode */
+    /* starts terminal raw mode and clears screen */
     start_raw_mode();
+    clear_screen();
 
     /* scan and initializes Entries struct for directories and files vector accessing*/
     let entries = entries_scan();
