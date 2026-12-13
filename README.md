@@ -16,7 +16,7 @@
 
 # Description
 
-Dachshund is a terminal-first utility for managing files on your computer, think of it as a file explorer but with it's own terminal graphical interface.
+Dachshund is a terminal-first utility for managing files on your computer, think of it as a file explorer but with it's own terminal interface.
 
 **bugs are expected, please report them in the "issues" tab**
 
@@ -27,6 +27,16 @@ Dachshund is a terminal-first utility for managing files on your computer, think
 # Usage:
 
     dachshund
+
+- quit        (q):       terminates the program.
+- help        (h):       prints this message.
+- up arrow:   (↑):       select top entry.
+- down arrow: (↓):       select bottom entry.
+- Return:     (Enter):   interact with entry.
+- escape:     (Esc):     go back.
+- create:     (c):       create file/directory.
+- rename:     (r):       rename file/directory.
+- delete:     (d):       delete file/directory.
 
 # About
 
@@ -41,10 +51,16 @@ Dachshund is a terminal-first utility for managing files on your computer, think
 
 # Dev Notes / Known Issues
 
-- implement terminal drawing api
+- finish terminal redrawing api implementation
+- implement config system
+- add a pretty menu
+- add logo
+- finish input imlementation
 
 # Changelog
 
-## starting release: dachshund v0.0.1-alpha - in development
+## starting release: dachshund v0.0.1-alpha - packaging scheduled for tomorrow
 
 - implemented basic input handling
+- implemented basic terminal redrawing flux
+- implemented entries discovery
