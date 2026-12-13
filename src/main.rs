@@ -31,7 +31,6 @@ use crate::{
     inputhandling::start_raw_mode as start_raw_mode,
     inputhandling::stop_raw_mode as stop_raw_mode,
     drawingapi::terminal_draw as terminal_draw,
-    entrydiscovery::Entries as Entries,
     entrydiscovery::entries_scan as entries_scan
 };
 
