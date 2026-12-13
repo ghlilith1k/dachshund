@@ -23,6 +23,17 @@
 /* modules needed for dachshund */
 mod drawingapi;
 mod inputhandling;
+mod entrydiscovery;
+
+/* dependencies */
+use crate::{
+    inputhandling::get_input as get_input,
+    inputhandling::start_raw_mode as start_raw_mode,
+    inputhandling::stop_raw_mode as stop_raw_mode,
+    drawingapi::terminal_draw as terminal_draw,
+    entrydiscovery::Entries as Entries,
+    entrydiscovery::entries_scan as entries_scan
+};
 
 /* embedded strings */
 const HELP_MESSAGE: &str = 
@@ -64,11 +75,18 @@ const LOG_FILE: &str =
 fn main() {
     
     /* starts terminal raw mode */
-    inputhandling::start_raw_mode();
-    
+    start_raw_mode();
+
+    /* scan and initializes Entries struct for directories and files vector accessing*/
+    let entries = entries_scan();
+
+    /* prints entries */
+    terminal_draw(entries.directories);
+    terminal_draw(entries.files);
+
     /* checks pressed key in a loop till exited/errored */
     loop {
-        match inputhandling::get_input() {
+        match get_input() {
             
             /* exits program is key Q is pressed */
             'q' => {
@@ -86,7 +104,7 @@ fn main() {
     
     /* cleanup */
     println!("exiting...\r");
-    inputhandling::stop_raw_mode();
+    stop_raw_mode();
     return
 
 }

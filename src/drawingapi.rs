@@ -25,10 +25,11 @@ use std::{
     env,
 };
 
-pub fn terminal_draw(entries: Vec<String>, action: &str) {
+/* terminal drawing */
+pub fn terminal_draw(entries: Vec<String>, /* action: &str */) {
     
     let current_directory = env::current_dir().expect("failed to get current directory");
     let mut selected_entry = String::new();
-    
+    println!("{:?}\r\n", entries)
 
 }

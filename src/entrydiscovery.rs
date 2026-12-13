@@ -19,3 +19,52 @@
  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 
 */
+
+/* dependencies */
+use std::{
+    fs,
+    env,
+    path::Path,
+};
+use crossterm::cursor;
+use glob::glob;
+
+/* directories and files vectors */
+pub struct Entries {
+    pub directories: Vec<String>,
+    pub files: Vec<String>
+}
+
+/* entry scanning */
+pub fn entries_scan() -> Entries {
+        
+    /* all entries path initialization */
+    let mut directories_vector: Vec<String> = Vec::new();
+    let mut files_vector: Vec<String> = Vec::new();
+    let mut current_directory = env::current_dir().unwrap();
+    current_directory.push("*");
+    let current_directory = current_directory.to_str().unwrap();
+    let scanned_entries = glob(current_directory).expect("failed to scan for entries");
+        
+    /* checks for all entries in the glob pattern */
+    for entry in scanned_entries {
+        let entry = entry.unwrap();
+        let entry = entry.to_str().unwrap();
+        let entry = Path::new(entry);
+            
+        /* if the entry is a directory, it adds it to the directories vector */
+        if entry.is_dir() {
+            let entry = entry.to_str().unwrap().to_string();
+            directories_vector.push(entry);
+        } 
+        /* if instead the entry is not a directory (so a file), it adds it to the files vector */
+        else {
+            let entry = entry.to_str().unwrap().to_string();
+            files_vector.push(entry)
+        }
+    }
+
+    /* adds both directories and files vectors to the Entries struct directories and files vectors for public access */
+    return Entries { directories: directories_vector, files: files_vector }
+
+}
