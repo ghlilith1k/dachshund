@@ -80,10 +80,6 @@ fn main() {
     /* scan and initializes Entries struct for directories and files vector accessing*/
     let entries = entries_scan();
 
-    /* prints entries */
-    terminal_draw(entries.directories);
-    terminal_draw(entries.files);
-
     /* checks pressed key in a loop till exited/errored */
     loop {
         match get_input() {
@@ -92,6 +88,8 @@ fn main() {
             'q' => {
                 break
             }
+
+            /* prints help message if key H is pressed */
             'h' => {
                 println!("{}", HELP_MESSAGE);
                 break
