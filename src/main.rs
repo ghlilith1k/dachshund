@@ -37,7 +37,7 @@ use crate::{
     inputhandling::get_input as get_input,
     inputhandling::start_raw_mode as start_raw_mode,
     inputhandling::stop_raw_mode as stop_raw_mode,
-    entrydrawing::terminal_draw as terminal_draw,
+    entrydrawing::terminal_draw as draw,
     entrydiscovery::entries_scan as entries_scan,
     screenclear::clear_screen as clear_screen
 
@@ -46,50 +46,40 @@ use crate::{
 /* embedded strings */
 const HELP_MESSAGE: &str = 
     
-    "
-    \rusage:\r
-    \r - quit        (q): terminates the program.\r
-    \r - help        (h): prints this message.\r
-    \r - down arrow:      select bottom entry.\r
-    \r - up arrow:        select top entry.\r
-    \r - enter:           interact with entry.\r
-    \r - escape:          go back.\r
-    \r - create:     (c): create file/directory.\r
-    \r - rename:     (r): rename file/directory.\r
-    \r - delete:     (d): delete file/directory.\r
-    \r"
+    "usage:\r\n
+    \r - quit        (q):       terminates the program.\r
+    \r - help        (h):       prints this message.\r
+    \r - up arrow:   (↑):       select top entry.\r
+    \r - down arrow: (↓):       select bottom entry.\r
+    \r - Return:     (Enter):   interact with entry.\r
+    \r - escape:     (Esc):     go back.\r
+    \r - create:     (c):       create file/directory.\r
+    \r - rename:     (r):       rename file/directory.\r
+    \r - delete:     (d):       delete file/directory.\r\n"
 
 ;
 
 const KEYBINDS_STRING: &str = 
     
-    "
-    q: quit, h: help, c: create, r: rename, d: delete
-    "
+    "↑↓: navigate, Q: quit, H: help, C: create, R: rename, D: delete\r\n"
 
 ;
 
 const CONFIG_DIRECTORY: &str = 
     
-    "
-    .dachshund/
-    "
+    ".dachshund/"
 
 ;
 
 const CONFIG_FILE: &str = 
     
-    "
-    dachshund.toml
-    "
+    "dachshund.toml"
 
 ;
 
 const LOG_FILE: &str = 
     
-    "
-    logs.txt
-    "
+    "logs.txt"
 
 ;
 
@@ -108,11 +98,10 @@ fn main() {
     let current_directory = current_directory.to_str().unwrap();
     println!("\x1b[1m{}\x1b[0m\r\n", current_directory);
 
-    /* prints current directories entries */
-    terminal_draw("directories", entries.directories);
-
-    /* prints current files entries  */
-    terminal_draw("files", entries.files);
+    /* prints directories and files entries in current dir as first screen and prints keybinds on the bottom */
+    draw("directories", entries.directories, "first_screen");
+    draw("files", entries.files, "first_screen");
+    println!("{}", KEYBINDS_STRING);
 
     /* checks pressed key in a loop till exited/errored */
     loop {
@@ -129,8 +118,8 @@ fn main() {
             /* prints help message if key H is pressed */
             'h' => {
                 
-                println!("{}", HELP_MESSAGE);
-                break
+                clear_screen();
+                println!("{}\nEsc: back, Q = quit\r\n", HELP_MESSAGE);
             
             }
             
@@ -141,6 +130,7 @@ fn main() {
     }
     
     /* cleanup */
+    clear_screen();
     println!("exiting...\r");
     stop_raw_mode();
     return
