@@ -20,7 +20,7 @@
 
 */
 
-/* dependencies needed for input handling */
+/* dependencies */
 use crossterm::{
     terminal,
     event::{

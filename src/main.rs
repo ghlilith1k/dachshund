@@ -20,7 +20,7 @@
 
 */
 
-/* modules needed for dachshund */
+/* needed modules */
 mod drawingapi;
 mod inputhandling;
 mod entrydiscovery;
