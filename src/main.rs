@@ -21,7 +21,7 @@
 */
 
 /* needed modules */
-mod drawingapi;
+mod entrydrawing;
 mod inputhandling;
 mod entrydiscovery;
 mod screenclear;
@@ -37,7 +37,7 @@ use crate::{
     inputhandling::get_input as get_input,
     inputhandling::start_raw_mode as start_raw_mode,
     inputhandling::stop_raw_mode as stop_raw_mode,
-    drawingapi::terminal_draw as terminal_draw,
+    entrydrawing::terminal_draw as terminal_draw,
     entrydiscovery::entries_scan as entries_scan,
     screenclear::clear_screen as clear_screen
 
