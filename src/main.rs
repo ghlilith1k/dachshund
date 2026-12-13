@@ -26,6 +26,11 @@ mod inputhandling;
 mod entrydiscovery;
 
 /* dependencies */
+use std::{
+
+    env
+
+};
 use crate::{
     
     inputhandling::get_input as get_input,
@@ -95,6 +100,17 @@ fn main() {
     /* scan and initializes Entries struct for directories and files vector accessing*/
     let entries = entries_scan();
 
+    /* gets and prints current directory */
+    let current_directory = env::current_dir().unwrap();
+    let current_directory = current_directory.to_str().unwrap();
+    println!("\x1b[1m{}\x1b[0m\r\n", current_directory);
+
+    /* prints current directories entries */
+    terminal_draw("directories", entries.directories);
+
+    /* prints current files entries  */
+    terminal_draw("files", entries.files);
+
     /* checks pressed key in a loop till exited/errored */
     loop {
         
@@ -118,7 +134,7 @@ fn main() {
             /* does nothing when non-registered key is pressed */
             _ => {}
         }
-        
+
     }
     
     /* cleanup */

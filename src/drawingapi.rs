@@ -22,14 +22,31 @@
 
 /* dependencies */
 use std::{
-    env,
+
+    env
+
 };
 
 /* terminal drawing */
-pub fn terminal_draw(entries: Vec<String>, /* action: &str */) {
-    
-    let current_directory = env::current_dir().expect("failed to get current directory");
-    let mut selected_entry = String::new();
-    println!("{:?}\r\n", entries)
+pub fn terminal_draw(entry_type: &str, entries: Vec<String>, /* action: &str */) {
+
+    /* prints all directories */
+    for entry in entries {
+
+        /* if the vector is a directories vector, then prints entries as blue */
+        if entry_type == "directories" {
+            
+            println!("      \x1b[34m{}\x1b[0m\r\n", entry)
+        
+        }
+        
+        /* if the vector is a files vector, then prints entries underlined */
+        else {
+            
+            println!("      \x1b[4m{}\x1b[0m\r\n", entry)
+
+        }
+
+    }
 
 }
