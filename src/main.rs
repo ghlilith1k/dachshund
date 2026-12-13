@@ -27,15 +27,18 @@ mod entrydiscovery;
 
 /* dependencies */
 use crate::{
+    
     inputhandling::get_input as get_input,
     inputhandling::start_raw_mode as start_raw_mode,
     inputhandling::stop_raw_mode as stop_raw_mode,
     drawingapi::terminal_draw as terminal_draw,
     entrydiscovery::entries_scan as entries_scan
+
 };
 
 /* embedded strings */
 const HELP_MESSAGE: &str = 
+    
     "
     \rusage:\r
     \r - quit        (q): terminates the program.\r
@@ -48,26 +51,39 @@ const HELP_MESSAGE: &str =
     \r - rename:     (r): rename file/directory.\r
     \r - delete:     (d): delete file/directory.\r
     \r"
+
 ;
+
 const KEYBINDS_STRING: &str = 
+    
     "
     q: quit, h: help, c: create, r: rename, d: delete
     "
+
 ;
+
 const CONFIG_DIRECTORY: &str = 
+    
     "
     .dachshund/
     "
+
 ;
+
 const CONFIG_FILE: &str = 
+    
     "
     dachshund.toml
     "
+
 ;
+
 const LOG_FILE: &str = 
+    
     "
     logs.txt
     "
+
 ;
 
 /* main execution flux */
@@ -81,22 +97,28 @@ fn main() {
 
     /* checks pressed key in a loop till exited/errored */
     loop {
+        
         match get_input() {
             
             /* exits program is key Q is pressed */
             'q' => {
+                
                 break
+            
             }
 
             /* prints help message if key H is pressed */
             'h' => {
+                
                 println!("{}", HELP_MESSAGE);
                 break
+            
             }
             
             /* does nothing when non-registered key is pressed */
             _ => {}
         }
+        
     }
     
     /* cleanup */
