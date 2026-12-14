@@ -45,6 +45,8 @@ pub fn entries_scan() -> Entries {
     let mut directories_vector: Vec<String> = Vec::new();
     let mut files_vector: Vec<String> = Vec::new();
     let mut current_directory = env::current_dir().unwrap();
+    let prefix = env::current_dir().unwrap();
+    let prefix = prefix.to_str().unwrap();
     current_directory.push("*");
     let current_directory = current_directory.to_str().unwrap();
     let scanned_entries = glob(current_directory).expect("failed to scan for entries");
@@ -60,6 +62,9 @@ pub fn entries_scan() -> Entries {
         if entry.is_dir() {
             
             let entry = entry.to_str().unwrap().to_string();
+            let entry = entry.strip_prefix(prefix).unwrap();
+            let entry = entry.strip_prefix("/").unwrap();
+            let entry = entry.to_string();
             directories_vector.push(entry);
         
         } 
@@ -68,6 +73,9 @@ pub fn entries_scan() -> Entries {
         else {
             
             let entry = entry.to_str().unwrap().to_string();
+            let entry = entry.strip_prefix(prefix).unwrap();
+            let entry = entry.strip_prefix("/").unwrap();
+            let entry = entry.to_string();
             files_vector.push(entry)
         
         }
