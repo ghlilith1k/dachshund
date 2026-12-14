@@ -59,7 +59,7 @@ Dachshund is a terminal-first utility for managing files on your computer, think
 
 # Changelog
 
-## starting release: dachshund v0.0.1-alpha - packaging scheduled for tomorrow
+## starting release: dachshund v0.0.1-alpha - packaged (14/12/2026)
 
 - implemented basic input handling
 - implemented basic terminal redrawing flux
